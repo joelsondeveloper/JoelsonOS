@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JoelsonOS Dev Environment</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div id="boot-screen" class="screen boot-screen">
+      <div class="boot-terminal">
+        <header class="terminal-header">
+          <p>
+            <span class="arrow-terminal">></span>
+            <span class="title-terminal">JoelsonOS Boot Sequence</span>
+          </p>
+        </header>
+        <div id="boot-logs" class="boot-logs">
+          <div id="cursor-line" class="cursor-line">
+            <p class="cursor-id">root@joelsonos:~$</p>
+            <p class="cursor-blink">|</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="desktop-screen" class="screen desktop-screen hidden">
+      <div class="desktop-area"></div>
+      <div class="taskbar">
+        <div id="start-button" class="start-button button">
+          <i data-lucide="menu"></i>
+          <span>Iniciar</span>
+        </div>
+        <div id="taskbar-apps" class="taskbar-apps"></div>
+        <div id="os-clock-display" class="clock-area"></div>
+      </div>
+      <div id="start-menu" class="start-menu hidden">
+        <header>
+          <div class="start-title-bar">JoelsonOS</div>
+          <div class="start-user-section">
+            <div id="start-user-icon" class="start-user-icon">
+              <i data-lucide="user"></i>
+            </div>
+            <p>Joelson</p>
+          </div>
+        </header>
+        <div class="start-content">
+          <div class="programs-column start-column">
+            <h2>Programs</h2>
+            <div class="program-items">
+              <ul id="start-menu-programs-list" class="start-menu-programs-list"></ul>
+            </div>
+            <div class="recent-items">
+              
+            </div>
+          </div>
+          <div class="vertical-separator"></div>
+          <div class="right-column start-column">
+            <h2>JoelsonOS 98</h2>
+            <div class="quick-links">
+              <button class="button logoff">
+                <i data-lucide="user"></i>
+                <p>Log Off Joelson...</p>
+              </button>
+              <button id="btn-shutdown" class="button shutdown">
+                <i data-lucide="power"></i>
+                <p>Shutdown...</p>
+              </button>
+            </div>
+            <footer>
+              <p class="footer-primary">&copy; JoelsonOS 98</p>
+              <p class="footer-secondary">build 2025</p>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="shutdown-screen" class=" shutdown-screen screen hidden">
+      <h2>it is now safe to turn off your computer</h2>
+    </div>
+    <!-- Ponto de entrada -->
+    <script type="module" src="./src/main.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
